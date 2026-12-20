@@ -45,3 +45,7 @@ Open each CSV in Excel or use **Data → Get Data → From Text/CSV**. Recommend
 - Average order value = revenue / distinct orders.
 - This source has no product costs; do not label revenue as profit or margin.
 - Cancellation value is reported separately; do not assume it equals net refunds without validating the source's transaction semantics.
+
+## macOS note
+
+Power BI Desktop is a Windows application, not a native macOS app. On a Mac, you can use Power BI Service in a browser for supported web authoring, but some advanced modelling and report features remain Desktop-only. If full Desktop functionality is required, use a Windows machine or a supported Windows virtual environment. See Microsoft's guidance: https://learn.microsoft.com/en-us/power-bi/guidance/powerbi-implementation-planning-user-tools-devices and https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-getting-started.
