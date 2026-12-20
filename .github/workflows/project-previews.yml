@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: portfolio-previews-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   previews:
