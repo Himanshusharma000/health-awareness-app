@@ -4,24 +4,27 @@ This is an evidence-based review of the six public repositories visible in the c
 
 ## Executive result
 
-- Six public repositories were found.
-- The portfolio repository contains Sales Analytics, Customer Churn Prediction, a synthetic cognitive-risk classification study, and a React/Express/MongoDB Health Awareness application.
-- The GitHub profile README and project-status page have been refreshed.
-- Automated checks now pass for the Student Attendance Analyser and the Health Awareness App's frontend/backend CI jobs.
-- LIBTrack has been refactored into a testable SQLite module; its six unit tests passed locally in this work session. A GitHub Actions run passed on 20 December 2026, including compilation and all six unit tests.
+- Six public repositories were found and verified as public.
+- The profile README and project-status page now feature the three strongest Data/BI-oriented projects.
+- Sales Analytics, Customer Churn Prediction and Student Attendance Analyser each have a committed visual report preview embedded in their README.
+- The three preview images are generated reproducibly from the committed Python source and demonstration datasets; they are not fabricated product screenshots.
+- Python portfolio CI passed for Sales Analytics, Customer Churn and Cognitive Risk on 20 December 2026.
+- Student Attendance Analyser CI passed, and its report image was generated and committed on 20 December 2026.
+- LIBTrack has a modular SQLite data layer, six automated tests and a passing GitHub Actions run.
+- Health Awareness App frontend lint/build and backend checks passed. Live MongoDB integration and Docker runtime remain unverified.
 
 ## Repository-by-repository findings
 
 | Project | What exists | Current assessment | CV use |
 |---|---|---|---|
-| [Sales Analytics](sales-analytics/) | Python/Pandas/NumPy workflow; generated retail transactions; category, store and monthly KPIs; CSV/JSON exports | Strong data-analytics demonstration. Dataset is synthetic, not company data. Python CI passed on 11 October 2026; rerun before quoting metrics. | **Recommended** |
-| [Customer Churn Prediction](customer-churn-ml/) | Synthetic customer data; Logistic Regression, Random Forest and Gradient Boosting; accuracy, precision, recall, F1, ROC-AUC and confusion matrices | Useful ML workflow demonstration. Metrics are illustrative and must be regenerated before quoting. Python CI passed on 11 October 2026. | **Recommended**, with synthetic-data disclosure |
-| [Student Attendance Analyser](https://github.com/Himanshusharma000/student-attendace-analyser-) | CSV ingestion, attendance calculations, threshold alerts and unit tests | GitHub Actions compile and unit-test job passed on 20 December 2026. | Optional |
-| [LIBTrack](https://github.com/Himanshusharma000/Library-management-system) | Python CLI, SQLite data layer, books/members/issue history; new modular implementation and six unit tests | Six unit tests passed locally in this work session. GitHub Actions passed on 20 December 2026, including compilation and all six unit tests. | Optional after you understand the database code |
-| [Pediatric Hospital Management UI](https://github.com/Himanshusharma000/hospital-management-system) | Large single-file HTML/CSS/JavaScript interface | Frontend prototype only. No verified backend or database is present. Do not describe it as a deployed hospital management system. | Do not prioritise for a Data Analyst CV |
-| [Smart Task Manager](https://github.com/Himanshusharma000/todo-app) | Browser task CRUD, search, filters, priorities and localStorage persistence | Frontend app by source inspection; data stays in the current browser profile and there is no account sync/backend. Manual browser testing is still needed. | Optional for a web-development CV |
+| [Sales Analytics](sales-analytics/) | Python/Pandas/NumPy workflow; generated retail transactions; category, store and monthly KPIs; CSV/JSON exports; reproducible preview generator | Python CI passed on 20 December 2026. Preview image generated and committed on 20 December 2026. Dataset is synthetic, not company data. | **Recommended** |
+| [Customer Churn Prediction](customer-churn-ml/) | Synthetic customer data; Logistic Regression, Random Forest and Gradient Boosting; accuracy, precision, recall, F1, ROC-AUC and confusion matrices; reproducible preview generator | Python CI passed on 20 December 2026. Preview image generated and committed on 20 December 2026. Model recall is low at the default threshold; keep that limitation visible. | **Recommended**, with synthetic-data disclosure |
+| [Student Attendance Analyser](https://github.com/HimanshuSharma000/student-attendace-analyser-) | CSV ingestion, attendance calculations, threshold alerts, unit tests and reproducible report generator | GitHub Actions compilation and unit tests passed; attendance report image generated and committed on 20 December 2026. | **Recommended** |
+| [LIBTrack](https://github.com/HimanshuSharma000/Library-management-system) | Python CLI, SQLite data layer, books/members/issue history; modular implementation and six unit tests | GitHub Actions passed on 20 December 2026, including compilation and all six unit tests. | Optional after you understand the database code |
+| [Pediatric Hospital Management UI](https://github.com/HimanshuSharma000/hospital-management-system) | Large single-file HTML/CSS/JavaScript interface | Frontend prototype only. No verified backend or database is present. Do not describe it as a deployed hospital management system. | Do not prioritise for a Data Analyst CV |
+| [Smart Task Manager](https://github.com/HimanshuSharma000/todo-app) | Browser task CRUD, search, filters, priorities and localStorage persistence | Frontend app by source inspection; data stays in the current browser profile and there is no account sync/backend. Manual browser testing is still needed. | Optional for a web-development CV |
 | [Health Awareness App](health-awareness-app/) | React frontend, Express API, MongoDB models, Docker files and CI | GitHub Actions passed on 20 December 2026: backend dependency install + syntax test; frontend lint + production build. This does not prove MongoDB integration or Docker runtime. npm reported dependency vulnerabilities in an earlier install log; a full dependency/security audit remains necessary. Educational app only, not a medical service. | Include only with the correct scope and after database/Docker checks |
-| [Cognitive Risk Classification Study](alzheimer-ml/) | PCA and classifier comparison using generated synthetic classification data | Not an Alzheimer's dataset, diagnosis model or clinical prediction system. Keep the honest study title and synthetic-data disclosure. Python CI passed on 11 October 2026. | Do not use as an Alzheimer's detection claim |
+| [Cognitive Risk Classification Study](alzheimer-ml/) | PCA and classifier comparison using generated synthetic classification data | Not an Alzheimer's dataset, diagnosis model or clinical prediction system. Python CI passed on 20 December 2026. | Do not use as an Alzheimer's detection claim |
 
 ## Recommended CV project selection
 
@@ -35,15 +38,16 @@ LIBTrack can be an additional SQL/Python project. Keep the hospital project labe
 
 ## Verification details
 
-- **Student Attendance Analyser:** GitHub Actions passed compilation and unittest discovery on 20 December 2026.
-- **LIBTrack:** six unit tests passed locally: add/list, blank-field validation, issue/return, duplicate issue prevention, unknown IDs and invalid return. The new workflow has been committed but its run was not yet visible.
-- **Health Awareness App:** GitHub Actions passed backend syntax checks and frontend ESLint + Vite production build on 20 December 2026. MongoDB integration, live API behavior and Docker Compose startup have not been verified.
-- **Sales Analytics, Customer Churn and Cognitive Risk:** existing Python portfolio CI runs passed on 11 October 2026. These checks are older than this audit.
+- **Sales Analytics and Customer Churn:** Python CI passed on 20 December 2026. The preview workflow reran the analysis/training code, generated both PNG previews and committed the images and refreshed JSON results.
+- **Student Attendance Analyser:** GitHub Actions passed compilation and unit tests; a separate preview workflow generated and committed the report PNG on 20 December 2026.
+- **LIBTrack:** six unit tests passed: add/list, blank-field validation, issue/return, duplicate issue prevention, unknown IDs and invalid return.
+- **Health Awareness App:** GitHub Actions passed backend dependency install/syntax test and frontend ESLint + Vite production build on 20 December 2026. MongoDB integration, live API behavior and Docker Compose startup have not been verified.
+- **Cognitive Risk Classification:** Python CI passed on 20 December 2026; the data remains synthetic and non-clinical.
 - **Hospital UI and Todo App:** no automated browser test result was verified.
 
 ## Honest presentation rules
 
-- Label generated datasets as synthetic.
+- Label generated datasets as synthetic or demonstration data.
 - Quote metrics only from a fresh run of the exact committed code and dataset.
 - Never invent users, deployments, clients, revenue impact, model accuracy or performance improvements.
 - Describe the hospital project as a frontend prototype and the health project as an educational awareness app.
