@@ -14,7 +14,7 @@ An end-to-end analysis of the UCI Online Retail II transaction dataset (1,067,37
 - Which customers are at risk of becoming inactive based on recency?
 
 ## Stack
-Python · Pandas · SQLite · SQL · Streamlit · Plotly
+Python · Pandas · SQLite · PostgreSQL SQL · Excel · Power BI · Streamlit · Plotly
 
 ## Get the data and run
 ```bash
@@ -36,8 +36,8 @@ The UCI source workbook is about 43.5 MB and is intentionally not committed to G
 - `outputs/customer_rfm.csv`
 - `outputs/cohort_retention.csv`
 
-## SQL
-Run the analytical queries in `sql/analysis.sql` against the generated SQLite database. Queries include monthly revenue, country performance, top products, RFM segments, cancellations and cohort retention.
+## SQL, Power BI and Excel
+Run `sql/analysis.sql` against SQLite or import the cleaned CSV into PostgreSQL and use `sql/postgresql_analysis.sql`. The `powerbi/README.md` contains a report-page plan, import instructions, metric definitions and starter DAX measures for Power BI. The same output CSVs can be explored in Excel with PivotTables and slicers. Queries include monthly revenue, country performance, top products, RFM segments and cancellations.
 
 ## Data source and citation
 Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository. DOI: https://doi.org/10.24432/C5CG6D. Licensed CC BY 4.0. Dataset page: https://archive.ics.uci.edu/dataset/502/online+retail+ii
