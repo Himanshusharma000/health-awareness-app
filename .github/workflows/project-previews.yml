@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sales-analytics/docs/screenshots customer-churn-ml/docs/screenshots
+          git add sales-analytics/docs/screenshots customer-churn-ml/docs/screenshots sales-analytics/results customer-churn-ml/results
           if ! git diff --cached --quiet; then
             git commit -m "docs: add reproducible project preview screenshots"
             git pull --rebase origin main
