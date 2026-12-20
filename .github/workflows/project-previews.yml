@@ -16,6 +16,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: portfolio-previews-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   previews:
     runs-on: ubuntu-latest
@@ -39,5 +43,6 @@ jobs:
           git add sales-analytics/docs/screenshots customer-churn-ml/docs/screenshots
           if ! git diff --cached --quiet; then
             git commit -m "docs: add reproducible project preview screenshots"
+            git pull --rebase origin main
             git push
           fi
