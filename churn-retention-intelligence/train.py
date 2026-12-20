@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import sqlite3
 import joblib
 import numpy as np
 import pandas as pd
@@ -26,6 +27,8 @@ def main():
     df["TotalCharges"]=pd.to_numeric(df.TotalCharges,errors="coerce")
     df=df.drop(columns=["customerID"])
     y=(df.pop("Churn").astype(str).str.strip()=="Yes").astype(int)
+    raw_for_sql=df.copy(); raw_for_sql["Churn"]=y
+    with sqlite3.connect(OUT/"telco_churn.db") as con: raw_for_sql.to_sql("customers",con,if_exists="replace",index=False)
     X=df
     numeric=X.select_dtypes(include=["number"]).columns.tolist()
     categorical=[c for c in X.columns if c not in numeric]
