@@ -31,7 +31,7 @@ def main():
     categorical=[c for c in X.columns if c not in numeric]
     prep=ColumnTransformer([
       ("num",Pipeline([("impute",SimpleImputer(strategy="median")),("scale",StandardScaler())]),numeric),
-      ("cat",Pipeline([("impute",SimpleImputer(strategy="most_frequent")),("onehot",OneHotEncoder(handle_unknown="ignore"))]),categorical)
+      ("cat",Pipeline([("impute",SimpleImputer(strategy="most_frequent")),("onehot",OneHotEncoder(handle_unknown="ignore",sparse_output=False))]),categorical)
     ])
     X_train,X_temp,y_train,y_temp=train_test_split(X,y,test_size=.4,stratify=y,random_state=42)
     X_val,X_test,y_val,y_test=train_test_split(X_temp,y_temp,test_size=.5,stratify=y_temp,random_state=42)
@@ -69,5 +69,18 @@ def main():
     # Permutation importance on held-out test; report it as predictive importance, not causality.
     imp=permutation_importance(pipe,X_test,y_test,n_repeats=8,random_state=42,scoring="average_precision",n_jobs=-1)
     pd.DataFrame({"feature":X.columns,"importance_mean":imp.importances_mean,"importance_std":imp.importances_std}).sort_values("importance_mean",ascending=False).to_csv(OUT/"permutation_importance.csv",index=False)
+    # Optional model-agnostic SHAP explanations on transformed features.
+    try:
+        import shap
+        background=pipe.named_steps["prep"].transform(X_train.sample(min(40,len(X_train)),random_state=42))
+        explain=pipe.named_steps["prep"].transform(X_test.sample(min(25,len(X_test)),random_state=43))
+        explainer=shap.Explainer(pipe.named_steps["model"].predict_proba,background,algorithm="permutation")
+        shap_values=explainer(explain,max_evals=2*explain.shape[1]+1)
+        values=shap_values.values
+        if values.ndim==3: values=values[:,:,1]
+        names=pipe.named_steps["prep"].get_feature_names_out()
+        pd.DataFrame({"feature":names,"mean_abs_shap":np.abs(values).mean(axis=0)}).sort_values("mean_abs_shap",ascending=False).to_csv(OUT/"shap_importance.csv",index=False)
+    except Exception as exc:
+        (OUT/"shap_status.txt").write_text(f"SHAP explanation skipped: {type(exc).__name__}: {exc}\\nInstall compatible shap and rerun train.py.")
     print(json.dumps(metrics,indent=2))
 if __name__=="__main__": main()
