@@ -26,7 +26,7 @@ The following section records the earlier audit of the original projects. It rem
 | [Health Awareness App](health-awareness-app/) | React frontend, Express API, MongoDB models, Docker files and CI | GitHub Actions passed on 20 December 2026: backend dependency install + syntax test; frontend lint + production build. This does not prove MongoDB integration or Docker runtime. npm reported dependency vulnerabilities in an earlier install log; a full dependency/security audit remains necessary. Educational app only, not a medical service. | Include only with the correct scope and after database/Docker checks |
 | [Cognitive Risk Classification Study](alzheimer-ml/) | PCA and classifier comparison using generated synthetic classification data | Not an Alzheimer's dataset, diagnosis model or clinical prediction system. Python CI passed on 20 December 2026. | Do not use as an Alzheimer's detection claim |
 
-## Recommended CV project selection
+## Previous CV project selection (superseded by the new flagship projects)
 
 For a fresher Data/BI Analyst or Data Science CV, lead with:
 
