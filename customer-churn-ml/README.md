@@ -30,7 +30,7 @@ Demonstrate a complete baseline classification workflow and show why accuracy al
 |---|---:|---:|---:|---:|---:|
 | Logistic Regression | 0.867 | 0.600 | 0.073 | 0.130 | **0.743** |
 | Random Forest | 0.870 | 1.000 | 0.049 | 0.093 | 0.699 |
-| Gradient Boosting | 0.857 | 0.400 | 0.098 | **0.157** | 0.682 |
+| Gradient Boosting | 0.857 | 0.400 | 0.098 | **0.157** | 0.680 |
 
 The generated dataset has a 13.8% churn rate. These results are illustrative outputs of synthetic data, not evidence of real-world business performance.
 
