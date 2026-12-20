@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+
+const MotionDiv = motion.div;
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { Activity, ShieldCheck, Heart } from 'lucide-react';
@@ -13,7 +15,7 @@ const Home = () => {
         const res = await axios.get('http://localhost:5000/api/health-tips');
         setTip(res.data.tip);
       } catch (error) {
-        console.error('Failed to fetch daily tip');
+        console.error('Failed to fetch daily tip:', error);
       }
     };
     fetchTip();
@@ -30,7 +32,7 @@ const Home = () => {
       {/* Hero Section */}
       <section className="relative bg-gradient-to-r from-blue-50 to-emerald-50 py-20 px-4">
         <div className="container mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between">
-          <motion.div 
+          <MotionDiv 
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
@@ -50,8 +52,8 @@ const Home = () => {
                 Check BMI
               </Link>
             </div>
-          </motion.div>
-          <motion.div 
+          </MotionDiv>
+          <MotionDiv 
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -62,7 +64,7 @@ const Home = () => {
               alt="Healthy lifestyle" 
               className="rounded-2xl shadow-2xl"
             />
-          </motion.div>
+          </MotionDiv>
         </div>
       </section>
 
@@ -89,7 +91,7 @@ const Home = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {stats.map((stat, idx) => (
-              <motion.div 
+              <MotionDiv 
                 key={idx}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -100,7 +102,7 @@ const Home = () => {
                 {stat.icon}
                 <h3 className="text-4xl font-bold text-dark mb-2">{stat.value}</h3>
                 <p className="text-gray-500 font-medium">{stat.title}</p>
-              </motion.div>
+              </MotionDiv>
             ))}
           </div>
         </div>
