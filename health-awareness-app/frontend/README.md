@@ -1,16 +1,38 @@
-# React + Vite
+# Health Awareness App — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React single-page frontend built with Vite. It contains educational health-awareness pages and a BMI calculator. It is not a medical diagnostic or treatment tool.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 22 or later
+- npm
 
-## React Compiler
+## Install and run
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+From this directory:
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Vite prints the local development URL in the terminal.
+
+## Quality checks
+
+```bash
+npm run lint
+npm run build
+```
+
+The production build is written to `dist/`.
+
+## Backend
+
+The companion Express API lives in `../backend` and expects MongoDB. Configure the backend using the parent `.env.example` file, then start MongoDB and the API separately. The frontend's build and lint checks do not prove API/database integration.
+
+## Notes
+
+- Do not enter real patient records or sensitive personal information.
+- The application is an educational portfolio project, not a clinical service.
+- Use `npm install` to reconcile the dependency lockfile with the current Tailwind/PostCSS-compatible package versions before using `npm ci`.
