@@ -1,0 +1,73 @@
+from pathlib import Path
+import json
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import (accuracy_score,precision_score,recall_score,f1_score,
+    roc_auc_score,average_precision_score,confusion_matrix,precision_recall_curve)
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier,HistGradientBoostingClassifier
+from sklearn.inspection import permutation_importance
+
+ROOT=Path(__file__).resolve().parent
+DATA=ROOT/"data"/"raw"/"Telco-Customer-Churn.csv"
+OUT=ROOT/"outputs"; MODELS=ROOT/"models"
+def main():
+    if not DATA.exists(): raise FileNotFoundError("Run python download_data.py first.")
+    OUT.mkdir(exist_ok=True); MODELS.mkdir(exist_ok=True)
+    df=pd.read_csv(DATA)
+    expected={"customerID","Churn","tenure","MonthlyCharges","TotalCharges"}
+    if not expected.issubset(df.columns): raise ValueError(f"Missing columns: {expected-set(df.columns)}")
+    df["TotalCharges"]=pd.to_numeric(df.TotalCharges,errors="coerce")
+    df=df.drop(columns=["customerID"])
+    y=(df.pop("Churn").astype(str).str.strip()=="Yes").astype(int)
+    X=df
+    numeric=X.select_dtypes(include=["number"]).columns.tolist()
+    categorical=[c for c in X.columns if c not in numeric]
+    prep=ColumnTransformer([
+      ("num",Pipeline([("impute",SimpleImputer(strategy="median")),("scale",StandardScaler())]),numeric),
+      ("cat",Pipeline([("impute",SimpleImputer(strategy="most_frequent")),("onehot",OneHotEncoder(handle_unknown="ignore"))]),categorical)
+    ])
+    X_train,X_temp,y_train,y_temp=train_test_split(X,y,test_size=.4,stratify=y,random_state=42)
+    X_val,X_test,y_val,y_test=train_test_split(X_temp,y_temp,test_size=.5,stratify=y_temp,random_state=42)
+    models={
+      "Logistic Regression":LogisticRegression(max_iter=2000,class_weight="balanced"),
+      "Random Forest":RandomForestClassifier(n_estimators=350,min_samples_leaf=3,class_weight="balanced_subsample",random_state=42,n_jobs=-1),
+      "Hist Gradient Boosting":HistGradientBoostingClassifier(max_iter=180,learning_rate=.08,l2_regularization=1.0,random_state=42)
+    }
+    fitted={}; valrows=[]
+    for name,est in models.items():
+        pipe=Pipeline([("prep",prep),("model",est)])
+        pipe.fit(X_train,y_train)
+        p=pipe.predict_proba(X_val)[:,1]
+        prec,rec,thr=precision_recall_curve(y_val,p)
+        f1=2*prec*rec/(prec+rec+1e-12)
+        # Choose threshold on validation only; keep test untouched.
+        ix=int(np.nanargmax(f1[:-1])) if len(thr) else 0
+        threshold=float(thr[ix]) if len(thr) else .5
+        valrows.append((name,roc_auc_score(y_val,p),average_precision_score(y_val,p),threshold))
+        fitted[name]=(pipe,threshold)
+    selected=max(valrows,key=lambda r:r[2])
+    name=selected[0]; pipe,threshold=fitted[name]
+    probs=pipe.predict_proba(X_test)[:,1]; pred=(probs>=threshold).astype(int)
+    metrics={
+      "dataset_rows":int(len(df)),"churn_prevalence":float(y.mean()),
+      "selected_model":name,"threshold_selected_on_validation":threshold,
+      "test":{"accuracy":float(accuracy_score(y_test,pred)),"precision":float(precision_score(y_test,pred,zero_division=0)),
+      "recall":float(recall_score(y_test,pred,zero_division=0)),"f1":float(f1_score(y_test,pred,zero_division=0)),
+      "roc_auc":float(roc_auc_score(y_test,probs)),"pr_auc":float(average_precision_score(y_test,probs)),
+      "confusion_matrix":confusion_matrix(y_test,pred).tolist()},
+      "validation_model_comparison":[{"model":r[0],"roc_auc":r[1],"pr_auc":r[2],"threshold":r[3]} for r in valrows]
+    }
+    (OUT/"model_metrics.json").write_text(json.dumps(metrics,indent=2))
+    joblib.dump({"pipeline":pipe,"threshold":threshold,"features":list(X.columns)},MODELS/"best_model.joblib")
+    # Permutation importance on held-out test; report it as predictive importance, not causality.
+    imp=permutation_importance(pipe,X_test,y_test,n_repeats=8,random_state=42,scoring="average_precision",n_jobs=-1)
+    pd.DataFrame({"feature":X.columns,"importance_mean":imp.importances_mean,"importance_std":imp.importances_std}).sort_values("importance_mean",ascending=False).to_csv(OUT/"permutation_importance.csv",index=False)
+    print(json.dumps(metrics,indent=2))
+if __name__=="__main__": main()
