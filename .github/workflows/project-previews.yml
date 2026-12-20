@@ -4,8 +4,12 @@ on:
   push:
     branches: [main]
     paths:
-      - 'sales-analytics/**'
-      - 'customer-churn-ml/**'
+      - 'sales-analytics/analyze.py'
+      - 'sales-analytics/create_preview.py'
+      - 'sales-analytics/requirements.txt'
+      - 'customer-churn-ml/train.py'
+      - 'customer-churn-ml/create_preview.py'
+      - 'customer-churn-ml/requirements.txt'
       - '.github/workflows/project-previews.yml'
   workflow_dispatch:
 
