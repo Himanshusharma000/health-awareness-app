@@ -1,17 +1,17 @@
 # Portfolio audit — 20 December 2026
 
-This is an evidence-based review of the six public repositories visible in the connected GitHub account, plus the three Python modules stored inside the portfolio repository. It distinguishes source code from tested behavior.
+## New flagship projects (supersede the earlier synthetic-data shortlist)
 
-## Executive result
+The portfolio now features three new real-source-data projects under:
+- [E-commerce BI & Revenue Analytics](ecommerce-bi/) — UCI Online Retail II; source downloader, cleaning pipeline, SQLite + PostgreSQL SQL, Power BI/Excel guide and Streamlit dashboard.
+- [Customer Churn & Retention Intelligence](churn-retention-intelligence/) — IBM Telco sample; preprocessing, three model families, imbalance handling, validation threshold selection, full classification metrics, SQL, Streamlit and optional SHAP.
+- [Demand Forecasting & Inventory Optimization](demand-inventory-forecasting/) — M5 retail forecasting dataset; chronological backtest, baselines, gradient-boosting forecasts, SQL and inventory planning dashboard.
 
-- Six public repositories were found and verified as public.
-- The profile README and project-status page now feature the three strongest Data/BI-oriented projects.
-- Sales Analytics, Customer Churn Prediction and Student Attendance Analyser each have a committed visual report preview embedded in their README.
-- The three preview images are generated reproducibly from the committed Python source and demonstration datasets; they are not fabricated product screenshots.
-- Python portfolio CI passed for Sales Analytics, Customer Churn and Cognitive Risk on 20 December 2026.
-- Student Attendance Analyser CI passed, and its report image was generated and committed on 20 December 2026.
-- LIBTrack has a modular SQLite data layer, six automated tests and a passing GitHub Actions run.
-- Health Awareness App frontend lint/build and backend checks passed. Live MongoDB integration and Docker runtime remain unverified.
+**Verification status:** These new folders and source files are committed to this public repository. The pipelines have not yet been run end-to-end against the downloaded source datasets in this environment. A GitHub Actions syntax-only compile check has been added; that check does not establish runtime correctness, model quality, or successful dashboard deployment. Do not publish metrics or screenshots until a local run has completed and the outputs have been reviewed.
+
+## Previous portfolio audit
+
+The following section records the earlier audit of the original projects. It remains useful for assessing the older applications, but its old top-three recommendation is superseded by the new flagship selection below.
 
 ## Repository-by-repository findings
 
