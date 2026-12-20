@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 
+const MotionDiv = motion.div;
+
 const BMICalculator = () => {
   const [height, setHeight] = useState('');
   const [weight, setWeight] = useState('');
@@ -78,7 +80,7 @@ const BMICalculator = () => {
         {/* Result Section */}
         <div className="w-full md:w-1/2 bg-slate-50 p-8 md:p-12 flex items-center justify-center border-l border-gray-100">
           {result ? (
-            <motion.div 
+            <MotionDiv 
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               className="text-center"
@@ -88,7 +90,7 @@ const BMICalculator = () => {
               <div className={`text-2xl font-bold px-6 py-2 rounded-full bg-white shadow-sm inline-block ${result.colorClass}`}>
                 {result.category}
               </div>
-            </motion.div>
+            </MotionDiv>
           ) : (
             <div className="text-center text-gray-400">
               <div className="text-6xl font-light mb-4">?</div>
