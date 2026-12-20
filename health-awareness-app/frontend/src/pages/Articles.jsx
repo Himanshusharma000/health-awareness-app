@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 
+const MotionDiv = motion.div;
+
 const Articles = () => {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -36,7 +38,7 @@ const Articles = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {articles.map((article, idx) => (
-            <motion.div
+            <MotionDiv
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
@@ -60,7 +62,7 @@ const Articles = () => {
                   Published on {new Date(article.createdAt).toLocaleDateString()}
                 </div>
               </div>
-            </motion.div>
+            </MotionDiv>
           ))}
         </div>
       )}
