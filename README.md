@@ -1,86 +1,51 @@
-# Himanshu Sharma — Data Science & ML Portfolio
+# Himanshu Sharma — Project Portfolio
 
-> **Data Science • Machine Learning • Data Analytics • Python • SQL • Full Stack**
+A collection of learning projects across data analytics, machine learning, Python/SQL applications and full-stack web development.
 
-A portfolio hub containing practical work across machine learning, analytics, databases, and web development.
+## Project catalogue
 
-## 👨‍💻 About
-
-I’m a 4th-year Data Science student focused on turning raw data into **insights, models, and usable applications**. I build projects around a reproducible workflow:
-
-**Problem → Data → Cleaning → Analysis → Modeling → Evaluation → Result**
-
-## ⭐ Featured Work
-
-| Project | Area | Stack | What it demonstrates |
+| Project | Focus | Technologies | Data / maturity note |
 |---|---|---|---|
-| [Cognitive Risk Classification](alzheimer-ml/) | Machine Learning | Python, Scikit-learn, PCA | Preprocessing, dimensionality reduction, model comparison |
-| [Customer Churn Prediction](customer-churn-ml/) | Machine Learning | Python, Pandas, Scikit-learn | Classification, feature preparation, evaluation |
-| [Sales Analytics](sales-analytics/) | Analytics | Python, Pandas, NumPy | KPI generation, category/store analysis, monthly reporting |
-| [Health Awareness App](health-awareness-app/) | Full Stack | React, Node.js, Express, MongoDB, Docker | UI, REST API, database integration, containerization |
-| [LIBTrack](https://github.com/Himanshusharma000/Library-management-system) | Python / SQL | Python, SQLite | CRUD workflows, relational data, issue/return tracking |
-| [Pediatric HMS](https://github.com/Himanshusharma000/hospital-management-system) | Frontend | HTML, CSS, JavaScript | Responsive healthcare workflow interface |
-| [Smart Task Manager](https://github.com/Himanshusharma000/todo-app) | Frontend | HTML, CSS, JavaScript | DOM logic, filtering, localStorage |
+| [Sales Analytics](sales-analytics/) | KPI calculations, category/store comparisons, monthly revenue export | Python, Pandas, NumPy | Synthetic retail transactions |
+| [Customer Churn Prediction](customer-churn-ml/) | Classification model comparison and evaluation | Python, Pandas, NumPy, Scikit-learn | Synthetic customer-like records |
+| [Cognitive Risk Classification Study](alzheimer-ml/) | PCA and classifier comparison | Python, Scikit-learn | Synthetic classification data; not a clinical dataset |
+| [Health Awareness App](health-awareness-app/) | React frontend and Express/MongoDB API | React, Node.js, Express, MongoDB | Educational web application |
 
-## 🧠 Data & ML Skills
+## Run the Python projects
 
-- Exploratory Data Analysis (EDA)
-- Data cleaning and preprocessing
-- Feature engineering
-- PCA / dimensionality reduction
-- Classification and model comparison
-- Accuracy, precision, recall and F1-score
-- Data visualization and analytical reporting
-- Python, Pandas, NumPy, Matplotlib and Seaborn
-- Scikit-learn and XGBoost workflows
-- SQL and relational databases
+Run each module from its own directory:
 
-## 🛠️ Technology Stack
-
-**Languages:** Python, SQL, Java, C++, C#, JavaScript  
-**Analytics:** Pandas, NumPy, Matplotlib, Seaborn, Excel, Power BI, EDA  
-**Machine Learning:** Scikit-learn, XGBoost, PCA, Logistic Regression, Random Forest  
-**Web:** HTML, CSS, Bootstrap, JavaScript, Node.js, React.js, Express.js  
-**Databases:** MySQL, MongoDB, SQLite  
-**Tools:** Git, GitHub, VS Code, Docker
-
-## 📂 Repository Map
-
-```text
-health-awareness-app/
-├── alzheimer-ml/              # Synthetic classification + PCA study
-├── customer-churn-ml/          # Synthetic churn classification study
-├── sales-analytics/            # KPI and sales-analysis workflow
-├── health-awareness-app/       # React + Node + MongoDB application
-├── certificates/               # Credential index
-└── README.md                   # Portfolio hub
+```bash
+cd sales-analytics
+python -m pip install -r requirements.txt
+python analyze.py
 ```
 
-## 📜 Certifications & Learning
+```bash
+cd customer-churn-ml
+python -m pip install -r requirements.txt
+python train.py
+```
 
-The [`certificates/`](certificates/) folder contains the current credential index. Certificates are listed conservatively and are not presented as professional experience.
+```bash
+cd alzheimer-ml
+python -m pip install -r requirements.txt
+python train.py
+```
 
-- MERN Stack, DevOps & Cloud Computing — CipherSchools
-- Cloud Computing — NPTEL / IIT Kharagpur
-- Computational Theory — Language Principle & Finite Automata Theory — Infosys Springboard
-- Introduction to Hardware and Operating Systems — IBM / Coursera
-- Build-a-Thon Hackathon Participation
+Each script writes reproducible outputs into its local `results/` folder.
 
-## 🔎 Portfolio Principles
+## Run the full-stack application
 
-- **Real code over inflated claims**
-- **Reproducible workflows over unexplained results**
-- **Synthetic/demo datasets are clearly labelled**
-- **No fabricated experience, credentials, metrics or ownership claims**
-- Each project should explain its purpose, stack, setup and limitations.
+See [health-awareness-app/README.md](health-awareness-app/README.md) for the Docker and manual setup steps. The application requires a working Node.js environment and MongoDB configuration.
 
-## 📫 Connect
+## Important limitations
 
-- **LinkedIn:** [linkedin.com/in/himanshuu24](https://linkedin.com/in/himanshuu24)
-- **GitHub:** [github.com/Himanshusharma000](https://github.com/Himanshusharma000)
-- **Email:** `himanshusharma10802@gmail.com`
+- The ML and sales projects generate synthetic data. Their results are demonstrations, not real-world business or medical findings.
+- The cognitive-risk classification exercise must not be described as Alzheimer's detection.
+- The health application is for learning and awareness only; it is not a diagnostic or treatment service.
+- Each module has a different maturity level. Read its setup and testing notes before describing it as completed.
 
----
+## Portfolio documentation
 
-### 🎯 Goal
-Build recruiter-ready projects that connect **data → models → insights → applications** and demonstrate practical problem-solving.
+See [PORTFOLIO_AUDIT.md](PORTFOLIO_AUDIT.md) for the current module inventory and the checks still required before claiming full completion.
