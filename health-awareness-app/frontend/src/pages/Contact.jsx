@@ -3,6 +3,8 @@ import axios from 'axios';
 import { Mail, CheckCircle, AlertCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+const MotionDiv = motion.div;
+
 const Contact = () => {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState({ type: '', message: '' });
@@ -71,7 +73,7 @@ const Contact = () => {
           </form>
 
           {status.message && (
-            <motion.div 
+            <MotionDiv 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               className={`mt-4 p-4 rounded-xl flex items-center space-x-3 ${
@@ -80,7 +82,7 @@ const Contact = () => {
             >
               {status.type === 'success' ? <CheckCircle size={20} /> : <AlertCircle size={20} />}
               <span>{status.message}</span>
-            </motion.div>
+            </MotionDiv>
           )}
         </div>
       </div>
