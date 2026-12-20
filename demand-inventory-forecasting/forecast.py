@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import sqlite3
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
@@ -45,14 +46,23 @@ def main():
         metrics["models"][name]={"MAE":float(mean_absolute_error(actual,p)),"RMSE":float(np.sqrt(mean_squared_error(actual,p))),"WAPE_percent":wape(actual,p)}
     metrics["selected_model"]="HistGradientBoosting"
     (OUT/"forecast_metrics.json").write_text(json.dumps(metrics,indent=2))
+    # Refit the selected gradient-boosting model on all available history, then forecast recursively.
+    model.fit(d[cols],d.units)
     forecast_rows=[]
+    last_date=df.date.max()
     for sid,g in df.groupby("series_id"):
-        hist=g.sort_values("date").units.to_numpy(dtype=float)
-        # Recursive 28-day forecast with weekly seasonal-naive updates for an interpretable baseline.
-        history=list(hist)
-        for step in range(28):
-            value=max(0.0,history[-7] if len(history)>=7 else np.mean(history))
-            forecast_rows.append((sid,step+1,value)); history.append(value)
-    pd.DataFrame(forecast_rows,columns=["series_id","day_ahead","forecast_units"]).to_csv(OUT/"inventory_forecast.csv",index=False)
+        history=list(g.sort_values("date").units.to_numpy(dtype=float))
+        for step in range(1,29):
+            future_date=last_date+pd.Timedelta(days=step)
+            row=pd.DataFrame([{
+                "lag_1":history[-1],"lag_7":history[-7],"lag_28":history[-28],
+                "roll7":float(np.mean(history[-7:])),"dow":future_date.dayofweek,"month":future_date.month
+            }],columns=cols)
+            value=max(0.0,float(model.predict(row)[0]))
+            forecast_rows.append((sid,step,value)); history.append(value)
+    forecasts=pd.DataFrame(forecast_rows,columns=["series_id","day_ahead","forecast_units"])
+    forecasts.to_csv(OUT/"inventory_forecast.csv",index=False)
+    with sqlite3.connect(OUT/"inventory_forecast.db") as con:
+        forecasts.to_sql("inventory_forecast",con,if_exists="replace",index=False)
     print(json.dumps(metrics,indent=2))
 if __name__=="__main__": main()
