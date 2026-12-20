@@ -20,6 +20,10 @@ streamlit run app.py
 ## Required source files
 `sales_train_validation.csv`, `calendar.csv`, and `sell_prices.csv`. Downloaded files remain under `data/raw/`.
 
+## Outputs
+
+`outputs/forecast_metrics.json`, `outputs/inventory_forecast.csv`, and `outputs/inventory_forecast.db`. SQL examples are in `sql/analysis.sql`.
+
 ## Evaluation design
 - Uses chronological train/validation windows; no random shuffling.
 - Compares 7-day seasonal naive, 28-day moving average and gradient boosting.
